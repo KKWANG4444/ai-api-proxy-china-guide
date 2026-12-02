@@ -6,7 +6,15 @@
 
 **先说结论：模型检测不是身份认证。** “中转站测试”先检查鉴权、模型 ID、协议和完整响应；“GPT 降智检测”再比较同参数、多轮对照题。自报名称、响应字段、低分或分片数量都不能独立证明底层模型身份。
 
-本文示例仅使用 HK 的 `https://www.aifast.hk/v1`。先准备临时限额 Key，将当前账号可用的精确 ID 设置为 `AIFAST_MODEL`。生成与检测请求可能产生实际费用；示例不代表任何模型已经通过实测认证。请将原始记录保存在本地，分享前删除 Key、认证头、个人提示词和账户信息。
+**没有 Key 也能开始。** 先打开 [HK 免调用报告示例](https://docs.aifast.hk/model-check/?utm_source=github&utm_medium=repository&utm_campaign=model-check&utm_content=authenticity-start-sample#sample-report)。三份示例是教学记录，不是供应商跑分。根据你手里的证据选择下一步：
+
+| 手里有什么 | 先查什么 |
+| --- | --- |
+| 只有 401，没有回答 | [核对 Key、目标主机和认证头](https://docs.aifast.hk/troubleshooting/401-invalid-api-key/?utm_source=github&utm_medium=repository&utm_campaign=model-check&utm_content=authenticity-start-401)。没有回答，就没有可评价的回答质量。 |
+| HTTP 200，文字输出一半就断了 | [核对 SSE 结束与客户端超时](https://docs.aifast.hk/troubleshooting/502-stream-disconnected/?utm_source=github&utm_medium=repository&utm_campaign=model-check&utm_content=authenticity-start-stream)。收到第一段文字不等于任务完成。 |
+| 回答完整，但同一任务开始反复答错 | [按固定任务和参数重测](https://docs.aifast.hk/guides/model-api-downgrade-detection/?utm_source=github&utm_medium=repository&utm_campaign=model-check&utm_content=authenticity-start-quality)。记录通过次数和总次数，把断流单列，不用一次错答判定模型被换。 |
+
+以下代码才需要临时限额 Key。示例仅用 HK 的 `https://www.aifast.hk/v1`；把当前账号可用的精确 ID 设置为 `AIFAST_MODEL`。生成与检测请求可能计费，示例不代表任何模型已经通过实测认证。记录留在本地，分享前删除 Key、认证头、个人提示词和账户信息。
 
 ---
 
