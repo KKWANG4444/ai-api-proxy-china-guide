@@ -17,6 +17,12 @@ AI快站提供 500+ 语言、生图、视频、向量和检索模型，国外模
 
 <p align="center"><img src="assets/social-preview.png" width="100%" alt="国内大模型 API 接入指南：OpenAI SDK、Cursor、Claude Code、Codex 与 Dify"></p>
 
+## Claude API 国内接入：满血、不降智与 Max 账号调用
+
+HK 公开目录在 2026-12-08 列有两个 CCMAX 分组，均包含 `claude-opus-5-5`、`claude-sonnet-5-5` 和 `claude-fable-5-2`。在 HK 控制台选可用分组并创建 Key，再按客户端选择地址：Claude Code 使用 `https://www.aifast.hk`，OpenAI SDK 使用 `https://www.aifast.hk/v1`。
+
+[Max 账号调用与分组配置](https://docs.aifast.hk/providers/claude-api/?utm_source=github&utm_medium=repository&utm_campaign=integration-guide&utm_content=guide-claude-zh#claude-max-account)
+
 ## GPT-6.2 Astra / Sol 已上架（2026-11-18）
 
 ![Model catalog update: 2026-11-18](https://img.shields.io/badge/model_catalog-2026--11--18-blue)

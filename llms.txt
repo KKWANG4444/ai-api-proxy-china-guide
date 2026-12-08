@@ -21,6 +21,12 @@ Exact model ID: `gemini-4-carbon`. AIFast announcement: https://www.aifast.hk/ap
 
 [Current pricing](https://www.aifast.hk/pricing?utm_source=github&utm_medium=repository&utm_campaign=gemini-4-carbon&utm_content=guide-llms-carbon-pricing) · [Register](https://www.aifast.hk/register?channel=c_zfxp7cp4&utm_source=github&utm_medium=repository&utm_campaign=gemini-4-carbon&utm_content=guide-llms-carbon-register) · [Check an endpoint](https://docs.aifast.hk/en/model-check/?utm_source=github&utm_medium=repository&utm_campaign=gemini-4-carbon&utm_content=guide-llms-carbon-check)
 
+## Claude API setup and CCMAX access
+
+On 2026-12-08, both CCMAX groups in the public HK catalog listed `claude-opus-5-5`, `claude-sonnet-5-5`, and `claude-fable-5-2`. Select an available group in the HK console and create its key. Use `https://www.aifast.hk` for Claude Code or `https://www.aifast.hk/v1` for the OpenAI SDK.
+
+- [Max account and group setup](https://docs.aifast.hk/en/providers/claude-api/#claude-max-account)
+
 ## Claude Fable 5.2 catalog check (2026-11-10)
 
 HK lists `claude-fable-5-2` as available, with `anthropic` and `openai` endpoint types and `Claude-Code-1/2/3` groups. Source: https://www.aifast.hk/api/pricing. This is a dated catalog observation, not an authenticated generation, uptime, streaming or tool-call test.

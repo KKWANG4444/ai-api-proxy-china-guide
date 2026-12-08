@@ -19,6 +19,12 @@ For implementation review, see the public [protocol checks, report schema and re
 
 Before sending a live request, use the [Base URL checker](https://docs.aifast.hk/en/tools/base-url-checker/?utm_source=github&utm_medium=repository&utm_campaign=developer_acquisition&utm_content=guide-base-url-checker-en) to find duplicated version or endpoint paths. Use the [Token cost calculator](https://docs.aifast.hk/en/tools/api-cost-calculator/?utm_source=github&utm_medium=repository&utm_campaign=developer_acquisition&utm_content=guide-api-cost-calculator-en) to estimate batch and retry cost from current prices.
 
+## Claude API setup and CCMAX access
+
+On 2026-12-08, both CCMAX groups in the public HK catalog listed `claude-opus-5-5`, `claude-sonnet-5-5`, and `claude-fable-5-2`. Select an available group in the HK console and create its key. Use `https://www.aifast.hk` for Claude Code or `https://www.aifast.hk/v1` for the OpenAI SDK.
+
+[Max account and group setup](https://docs.aifast.hk/en/providers/claude-api/?utm_source=github&utm_medium=repository&utm_campaign=integration-guide&utm_content=guide-claude-en#claude-max-account)
+
 ## GPT-6.2 Astra / Sol launch (2026-11-18)
 
 ![Model catalog update: 2026-11-18](https://img.shields.io/badge/model_catalog-2026--11--18-blue)

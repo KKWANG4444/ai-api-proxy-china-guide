@@ -14,6 +14,8 @@
 | HTTP 200，文字输出一半就断了 | [核对 SSE 结束与客户端超时](https://docs.aifast.hk/troubleshooting/502-stream-disconnected/?utm_source=github&utm_medium=repository&utm_campaign=model-check&utm_content=authenticity-start-stream)。收到第一段文字不等于任务完成。 |
 | 回答完整，但同一任务开始反复答错 | [按固定任务和参数重测](https://docs.aifast.hk/guides/model-api-downgrade-detection/?utm_source=github&utm_medium=repository&utm_campaign=model-check&utm_content=authenticity-start-quality)。记录通过次数和总次数，把断流单列，不用一次错答判定模型被换。 |
 
+正在核验 HK Claude API 的回答质量时，先记下 CCMAX 或其他分组与精确模型 ID，再用同一套任务复测。可按 [Claude API 不降智验收](https://docs.aifast.hk/providers/claude-api/?utm_source=github&utm_medium=repository&utm_campaign=model-check&utm_content=authenticity-claude-quality#claude-no-degradation) 记录完整回答和失败次数。
+
 以下代码才需要临时限额 Key。示例仅用 HK 的 `https://www.aifast.hk/v1`；把当前账号可用的精确 ID 设置为 `AIFAST_MODEL`。生成与检测请求可能计费，示例不代表任何模型已经通过实测认证。记录留在本地，分享前删除 Key、认证头、个人提示词和账户信息。
 
 ---
