@@ -24,7 +24,7 @@
       "@type": "TechArticle",
       "headline": "国内AI API中转站接入指南：OpenAI、Claude、Gemini与Codex",
       "url": "https://kkwang4444.github.io/ai-api-proxy-china-guide/",
-      "dateModified": "2026-11-19",
+      "dateModified": "2026-12-09",
       "inLanguage": "zh-CN",
       "description": "面向国内开发者的AI API中转站接入指南，覆盖OpenAI、Claude、Gemini API中转，以及Codex、Cursor、Dify与Claude Code配置和生产验收。",
       "author": {"@type": "Organization", "name": "AI快站", "url": "https://www.aifast.hk/"}
@@ -51,8 +51,8 @@
     <p class="muted">国内 OpenAI-compatible API integration</p>
     <h1>国内AI API中转站接入指南</h1>
     <aside aria-label="Gemini 4 Argon 模型目录">
-      <p><strong>Gemini 4 Argon API · 目录核验 2026-11-19</strong></p>
-      <p>HK 公开目录将 <code>gemini-4-argon</code> 列为支持 Gemini 和 OpenAI 两类端点。使用 OpenAI 兼容客户端时，Base URL 为 <code>https://www.aifast.hk/v1</code>。目录可见不等于你的 Key 有权限；流式输出与工具调用需分别验证。</p>
+      <p><strong>Gemini 4 Argon API · 目录核验 2026-12-09</strong></p>
+      <p>HK 公开目录将 <code>gemini-4-argon</code> 标记为可用，并列出 Gemini、OpenAI 两类端点及 <code>Discounted-Gemini-2</code> 分组。使用 OpenAI 兼容客户端时，Base URL 为 <code>https://www.aifast.hk/v1</code>。目录可见不等于你的 Key 有权限；流式输出与工具调用需分别验证。</p>
       <p><a href="https://github.com/KKWANG4444/ai-api-proxy-china-guide/blob/main/gemini-4-argon-guide.md">Argon 接入指南</a> · <a href="https://www.aifast.hk/api/pricing">HK 公开模型目录</a> · <a href="https://docs.aifast.hk/model-check/">模型检测工具</a></p>
     </aside>
     <p>覆盖 OpenAI API 中转、Claude API 中转、Gemini API 中转，以及 Codex、Cursor、Dify 与 Claude Code 配置。逐项验收 Responses API、鉴权、模型ID、SSE、工具调用与上下文压缩。AI快站提供500+模型目录、国外模型国内直连和企业发票。</p>
@@ -74,7 +74,7 @@ Model: copy an exact ID from the current console</pre>
     </section>
     <section aria-label="Gemini 4 Hydrogen 与 Carbon 接入更新">
       <h2>Gemini 4 Hydrogen 与 Carbon API 接入 · 2026-11-17</h2>
-      <p>HK 公开目录已列出 <code>gemini-4-hydrogen</code> 与 <code>gemini-4-carbon</code>，均声明 Gemini/OpenAI 端点。Base URL 保持 <code>https://www.aifast.hk/v1</code>，先核对同一 Key 的模型列表和分组，再验证最小文本请求。</p>
+      <p>2026-12-09 目录复核列出 <code>gemini-4-hydrogen</code>、<code>gemini-4-carbon</code> 和 <code>gemini-4-neon</code>，均标记可用并声明 Gemini/OpenAI 端点。Hydrogen 与 Neon 当前显示 Aistudio、Anti、Discounted 和 Vertex 分组；Carbon 显示 Anti 与 Discounted 分组。Base URL 为 <code>https://www.aifast.hk/v1</code>；先核对同一 Key 的可用分组，再验证最小文本请求。</p>
       <p><a href="https://docs.aifast.hk/providers/gemini-api/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=integration-guide&amp;utm_content=guide-gemini-launch">两款模型的分组、接入与排错</a> · <a href="https://www.aifast.hk/api/announcements">HK 上架公告</a>。这是公开目录核验，不是付费生成、SSE 或工具调用实测。</p>
     </section>
     <section aria-label="Gemini 4 Carbon">
@@ -86,12 +86,13 @@ Model: copy an exact ID from the current console</pre>
 
     <section aria-label="Claude Fable 5.2">
       <h2>Claude Fable 5.2 API 接入</h2>
-      <p>2026-11-10 核验：HK 目录已列出 <code>claude-fable-5-2</code>，声明 Anthropic/OpenAI 端点与 Claude-Code-1/2/3 分组。先核对 Key 权限，再检查 Base URL；本次没有执行付费生成实测。</p>
+      <p>首次上架核验：<a href="https://kkwang4444.github.io/api-status/data/claude-fable-5-2.json">2026-11-10 历史快照</a>。下列分组为本次复核结果。</p>
+      <p>2026-12-09 目录核验：HK 列出 <code>claude-fable-5-2</code>，声明 Anthropic/OpenAI 端点；当前分组包含 <code>Claude-Code-3</code>、CCMAX 专属组和 AWS 组。旧 <code>Claude-Code-1/2</code> 不作为当前分组。先核对 Key 权限，再检查 Base URL；本次没有执行付费生成实测。</p>
       <p><a href="https://github.com/KKWANG4444/ai-api-proxy-china-guide/blob/main/claude-fable-5-2-guide.md">最小请求、Claude Code 与分组排错</a></p>
     </section>
 
     <section class="grid">
-      <article class="card"><h2>核验模型 ID</h2><p>样例：<code>gpt-6-astra</code>、<code>gpt-5.6-terra</code>、<code>claude-sonnet-5</code>、<code>grok-4.6</code>、<code>gemini-3.7-flash</code>。配置存在不等于在线。</p></article>
+      <article class="card"><h2>核验模型 ID</h2><p>目录样例：<code>gpt-6.2-astra</code>、<code>claude-fable-5-2</code>、<code>grok-4.7</code>、<code>gemini-4-neon</code>。配置存在不等于每个账号都有权限或接口已实测。</p></article>
       <article class="card"><h2>先跑最小请求</h2><p>先验证鉴权和普通文本，再逐项测试 streaming、tools、图片和结构化输出。</p></article>
       <article class="card"><h2>保存完整错误</h2><p>记录 HTTP 状态、响应体、模型 ID、请求时间和部署网络。</p></article>
       <article class="card"><h2>Codex Responses 验收</h2><p>核对自定义 Provider、Responses 路径、工具事件、上下文压缩和会话恢复。</p></article>

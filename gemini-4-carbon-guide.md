@@ -1,21 +1,22 @@
 # Gemini 4 Carbon API 国内接入：模型 ID、最小请求与分组排错
 
-更新日期：2026-11-11。
+上架公告日期：2026-11-11；目录复核日期：2026-12-09。
 
 AI快站已上架 `gemini-4-carbon`。需要接入 Gemini API 中转时，先确认 Key 权限和精确模型 ID，再验证一个短文本请求，不必先迁移整套 Agent 工作流。
 
 ## 已核对的目录信息
 
-| 项目 | 2026-11-11 公开记录 |
+| 项目 | 公开目录记录 |
 | --- | --- |
 | 精确模型 ID | `gemini-4-carbon` |
 | 目录状态 | `available=true` |
 | 接口类型标签 | `gemini`、`openai` |
-| 分组 | `Aistudio-Gemini-2`、`Aistudio-Gemini-3`、`Aistudio-Gemini-4`、`Vertex-Gemini-2`、`Vertex-Gemini-3` |
+| 上架时记录的分组（2026-11-11） | `Aistudio-Gemini-2`、`Aistudio-Gemini-3`、`Aistudio-Gemini-4`、`Vertex-Gemini-2`、`Vertex-Gemini-3` |
+| 当前目录分组（2026-12-09） | `Anti-Gemini-2`、`Discounted-Gemini-2` |
 | OpenAI-compatible Base URL | `https://www.aifast.hk/v1` |
 | 上架公告 | `模型上架：gemini-4-carbon`，发布时间 `2026-11-11T07:32:50.826Z` |
 
-来源：[HK 模型目录](https://www.aifast.hk/api/pricing)、[上架公告](https://www.aifast.hk/api/announcements)。这些记录说明公开目录已收录该模型，不证明每个 Key 都有访问权限，也不代表已经完成生成、SSE 或工具调用实测。分组名称应逐项核对，不要把展示名称当成模型 ID。
+来源：[HK 模型目录](https://www.aifast.hk/api/pricing)、[上架公告](https://www.aifast.hk/api/announcements)。2026-12-09 目录仍将 Carbon 列为可用并声明 Gemini/OpenAI 两类端点。目录记录不证明每个 Key 都有访问权限，也不代表已经完成生成、SSE 或工具调用实测。分组名称会调整，应按控制台当前显示核对，不要把展示名称当成模型 ID。
 
 [Google 在 2026-11-10 的发布说明](https://blog.google/innovation-and-ai/technology/developers-tools/gemini-4-carbon-developers/)把 Carbon 定位于软件工程、长任务 Agent 和科学研究等多步骤任务。这是模型厂商的定位，不是本仓库对中转接口的性能测量；这里不填写未经验证的价格、跑分或上下文上限。
 

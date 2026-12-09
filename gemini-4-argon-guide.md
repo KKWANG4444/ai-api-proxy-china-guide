@@ -1,8 +1,8 @@
 # Gemini 4 Argon API integration: model ID, context budget and gateway checks
 
-[![HK catalog checked](https://img.shields.io/badge/HK_catalog-2026--11--19-blue)](https://www.aifast.hk/api/pricing)
+[![HK catalog checked](https://img.shields.io/badge/HK_catalog-2026--12--09-blue)](https://www.aifast.hk/api/pricing)
 
-Gemini 4 Argon uses the model ID `gemini-4-argon`. Google describes it as a flagship reasoning model for coding, agents, mathematics and science. The HK public catalog checked on 2026-11-19 marks the entry available and lists `gemini` and `openai` endpoint types. Those are catalog facts, not a successful authenticated inference test.
+Gemini 4 Argon uses the model ID `gemini-4-argon`. Google describes it as a flagship reasoning model for coding, agents, mathematics and science. The HK public catalog checked on 2026-12-09 marks the entry available, lists `gemini` and `openai` endpoint types, and currently shows the `Discounted-Gemini-2` group. These are catalog facts, not a successful authenticated inference test.
 
 ## What the context number means
 
@@ -76,7 +76,7 @@ For an agent rollout, start with read-only tools. Add explicit approval for writ
 
 ## Sources and evidence boundary
 
-Model documentation reviewed 2026-10-15; HK catalog rechecked 2026-11-19:
+Model documentation reviewed 2026-10-15; HK catalog rechecked 2026-12-09:
 
 - [Google Gemini 4 Argon model documentation](https://ai.google.dev/gemini-api/docs/models/gemini-4-argon): official name, ID, model positioning and context/output limits.
 - [Google latest-model documentation](https://ai.google.dev/gemini-api/docs/models/latest-model): model selection reference.
