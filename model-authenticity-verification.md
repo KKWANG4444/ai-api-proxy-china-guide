@@ -16,7 +16,7 @@
 
 正在核验 HK Claude API 的回答质量时，先记下 CCMAX 或其他分组与精确模型 ID，再用同一套任务复测。可按 [Claude API 不降智验收](https://docs.aifast.hk/providers/claude-api/?utm_source=github&utm_medium=repository&utm_campaign=model-check&utm_content=authenticity-claude-quality#claude-no-degradation) 记录完整回答和失败次数。
 
-以下代码才需要临时限额 Key。示例仅用 HK 的 `https://www.aifast.hk/v1`；把当前账号可用的精确 ID 设置为 `AIFAST_MODEL`。生成与检测请求可能计费，示例不代表任何模型已经通过实测认证。记录留在本地，分享前删除 Key、认证头、个人提示词和账户信息。
+第 1、3、4 节的接口示例需要临时限额 Key；第 5 节可以离线运行。接口示例仅用 HK 的 `https://www.aifast.hk/v1`；把当前账号可用的精确 ID 设置为 `AIFAST_MODEL`。生成与检测请求可能计费，示例不代表任何模型已经通过实测认证。记录留在本地，分享前删除 Key、认证头、个人提示词和账户信息。
 
 ---
 
@@ -140,22 +140,30 @@ print(response.choices[0].message.tool_calls)
 
 ## 5. 随机动态题
 
-```python
-# 生成随机动态问题，每次不同
-import random
-numbers = [random.randint(1, 200) for _ in range(5)]
-question = f"Calculate: {numbers[0]} × {numbers[1]} + {numbers[2]} - {numbers[3]} ÷ {numbers[4]}"
+**换题可以，但不要在换端点时换题。** 先用下面的固定题验证判分方式。不需要 Key、SDK 或联网。实际测试时只把程序输出的题目发给两个端点，不发送参考答案。题目要求只返回整数，因此带解释的完整答复记为格式不符，不误报成算错。
 
-response = client.chat.completions.create(
-    model=model,
-    messages=[{"role": "user", "content": question}],
-)
-# 保留模型回答与参考答案，尚未自动判分
-answer = response.choices[0].message.content
-expected = numbers[0] * numbers[1] + numbers[2] - numbers[3] / numbers[4]
+```python
+import re
+
+a, b, c = 17, 23, 19
+question = f"计算 {a} × {b} − {c}。只返回一个十进制整数。"
+expected = a * b - c
+
+def grade(answer, completed):
+    if not completed:
+        return "未完成"
+    value = (answer or "").strip()
+    if not re.fullmatch(r"[+-]?[0-9]+", value):
+        return "格式不符"
+    return "正确" if int(value) == expected else "算错"
+
+print(question)
+for answer, completed in [("372", True), ("373", True),
+                          ("答案是372", True), ("372", False)]:
+    print(grade(answer, completed))
 ```
 
-随机题降低固定答案命中的可能，但不构成防缓存或身份保证。本片段仅生成题目和参考答案，没有自动判分；比较时需处理输出格式、运算顺序、精度容差与样本量。多次错误应触发进一步质量排查，不直接归因于模型被替换。
+参考答案是 372。以上四条是人工构造的输入，依次输出“正确、算错、格式不符、未完成”，不是任何模型的跑分。最后一条说明：即使最后收到的文字恰好正确，已知断流也不能记作完整成功。判分前根据请求是否超时、流是否正常结束、输出是否因长度限制被截断来填写 `completed`，不要从答案文本猜。
 
 ---
 
@@ -164,6 +172,8 @@ expected = numbers[0] * numbers[1] + numbers[2] - numbers[3] / numbers[4]
 做 GPT 降智检测或模型降智测试时，先排除上下文截断、限流、缓存、工具开关、推理参数和客户端差异，再讨论回答质量。没有可信参考端点时，只能报告本次任务表现，不能宣称已测出相对官方模型的退化。
 
 更可靠的办法是在官方端点与待测端点上使用同一模型、同一参数和同一组动态题，重复采样并比较：
+
+先生成一次题组，保存题号与题面，再分别发给两个端点。每个端点单独记录**完成率 = 完整返回数 / 尝试数**、**完整答复通过率 = 符合格式且答对数 / 完整返回数**，同时列出算错、格式不符和未完成次数。按上面的四条教学记录，完成率为 3/4，完整答复通过率为 1/3；若没有完整答复，后者记为“不适用”，不是 0%。不要把一次算错或断流当成模型被替换的证据。
 
 - 协议字段与 usage 结构；
 - tools、流式和结构化输出行为；
