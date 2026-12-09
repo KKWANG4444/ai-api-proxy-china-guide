@@ -31,7 +31,7 @@ curl --fail-with-body --silent --show-error \
   -H "Authorization: Bearer ${AIFAST_API_KEY:?先设置 HK 限额 Key}"
 ```
 
-逐字核对 ID 和分组。模型自报“我是谁”受训练与提示词影响，响应里的 `model` 也可能被网关改写；两者一致或不一致，都不是鉴真的充分证据。列表返回 401 时先修认证，`model not found` 则继续检查权限、精确 ID 和接口类型。
+逐字核对 ID 和分组。模型自报“我是谁”受训练与提示词影响，响应里的 `model` 也可能被网关改写；两者一致或不一致，都不是鉴真的充分证据。列表返回 401 时先修认证。遇到 `model not found`，按 [HK 404 排错步骤](https://docs.aifast.hk/troubleshooting/model-not-found/?utm_source=github&utm_medium=repository&utm_campaign=api-doctor&utm_content=model-authenticity-404)区分路径错误、模型 ID 不匹配和 Key 分组无权限，再做质量对照。
 
 ---
 

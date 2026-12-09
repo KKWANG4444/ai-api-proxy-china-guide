@@ -1,6 +1,6 @@
 # 国内 AI API 中转站接入指南：OpenAI、Claude、Gemini 与 Codex
 
-> **当前规范入口（2026-11-22）：** 官方网站和 OpenAI-compatible Base URL 统一使用 https://www.aifast.hk 与 https://www.aifast.hk/v1；旧域名不作为当前文档、Canonical 或推广入口。
+> **当前规范入口（2026-12-09）：** 官方网站和 OpenAI-compatible Base URL 统一使用 https://www.aifast.hk 与 https://www.aifast.hk/v1；旧域名不作为当前文档、Canonical 或推广入口。
 
 [![English](https://img.shields.io/badge/English-README_EN-blue)](README_EN.md)
 [![Gitee](https://img.shields.io/badge/Gitee-镜像-red)](https://gitee.com/kkwwww4444/ai-api-proxy-china-guide)
@@ -35,7 +35,7 @@ AI快站已上架 `gpt-6.2-astra`、`gpt-6.2-sol`。[上架公告](https://www.a
 
 ## Gemini 4 Hydrogen / Carbon 接入更新（2026-11-17）
 
-HK [上架公告](https://www.aifast.hk/api/announcements)已发布 `gemini-4-hydrogen`（11 月 13 日）和 `gemini-4-carbon`（11 月 11 日）。2026-11-17 [公开目录](https://www.aifast.hk/api/pricing)均标记 `available=true`，声明 `gemini`、`openai` 端点类型；OpenAI-compatible Base URL 保持 `https://www.aifast.hk/v1`。
+HK [上架公告](https://www.aifast.hk/api/announcements)已发布 `gemini-4-hydrogen`（11 月 13 日）和 `gemini-4-carbon`（11 月 11 日）。2026-12-09 [公开目录](https://www.aifast.hk/api/pricing)还列出 `gemini-4-neon`；Hydrogen、Carbon、Neon 均标记 `available=true` 并声明 `gemini`、`openai` 端点。Hydrogen 和 Neon 当前分组为 `Aistudio-Gemini-3`、`Aistudio-Gemini-4`、`Anti-Gemini-2`、`Discounted-Gemini-2`、`Vertex-Gemini-3`；Carbon 当前分组为 `Anti-Gemini-2`、`Discounted-Gemini-2`。OpenAI-compatible Base URL 保持 `https://www.aifast.hk/v1`。
 
 先核对 Key 分组与精确模型 ID，再按接入教程完成最小请求。 本次没有执行付费推理，目录记录不证明生成、SSE、工具调用或模型身份。
 
@@ -43,23 +43,23 @@ HK [上架公告](https://www.aifast.hk/api/announcements)已发布 `gemini-4-hy
 
 ## Gemini 4 Carbon API 上架（2026-11-11）
 
-AI快站已上架 `gemini-4-carbon`。HK [公开目录](https://www.aifast.hk/api/pricing)标记 `available=true`，接口类型为 `gemini`、`openai`。OpenAI-compatible Base URL 使用 `https://www.aifast.hk/v1`。目录记录不等于你的 Key 已获权限，也不是生成、SSE 或工具调用实测。
+AI快站已上架 `gemini-4-carbon`。HK [公开目录](https://www.aifast.hk/api/pricing)在 2026-12-09 复核时标记 `available=true`，接口类型为 `gemini`、`openai`，当前分组为 `Anti-Gemini-2`、`Discounted-Gemini-2`。OpenAI-compatible Base URL 使用 `https://www.aifast.hk/v1`。目录记录不等于你的 Key 已获权限，也不是生成、SSE 或工具调用实测。
 
 [Carbon 最小请求与分组排错](gemini-4-carbon-guide.md) · [上架公告](https://www.aifast.hk/api/announcements)。先核对精确模型 ID 和 Key 分组，再用短文本请求检查；不要直接把 Agent 或长任务配置搬到新模型。
 
 [当前价格](https://www.aifast.hk/pricing?utm_source=github&utm_medium=repository&utm_campaign=gemini-4-carbon&utm_content=guide-readme-carbon-pricing) · [注册并创建 Key](https://www.aifast.hk/register?channel=c_zfxp7cp4&utm_source=github&utm_medium=repository&utm_campaign=gemini-4-carbon&utm_content=guide-readme-carbon-register) · [检测现有接口](https://docs.aifast.hk/model-check/?utm_source=github&utm_medium=repository&utm_campaign=gemini-4-carbon&utm_content=guide-readme-carbon-check)
 
-[![Gemini 4 Argon catalog check](https://img.shields.io/badge/Gemini_4_Argon-2026--11--19-blue)](https://github.com/KKWANG4444/ai-api-proxy-china-guide/blob/main/gemini-4-argon-guide.md)
+[![Gemini 4 Argon catalog check](https://img.shields.io/badge/Gemini_4_Argon-2026--12--09-blue)](https://github.com/KKWANG4444/ai-api-proxy-china-guide/blob/main/gemini-4-argon-guide.md)
 
 ## Claude Fable 5.2 API 国内接入（2026-11-10）
 
-HK 公开目录已列出 `claude-fable-5-2`，声明支持 Anthropic Messages 与 OpenAI 兼容接口，分组为 `Claude-Code-1/2/3`。Claude Code 使用 `https://www.aifast.hk`，OpenAI SDK 使用 `https://www.aifast.hk/v1`；目录上架不等于已完成生成、SSE 或工具调用实测。
+2026-12-09 核对 HK [公开目录](https://www.aifast.hk/api/pricing)：`claude-fable-5-2` 标记 `available=true`，声明 Anthropic Messages 与 OpenAI 兼容端点。当前目录包含 `Claude-Code-3`、两个 CCMAX 专属组及 AWS 相关组；旧 `Claude-Code-1/2` 不再作为当前分组。组名和 Key 权限以控制台当前显示为准。Claude Code 使用 `https://www.aifast.hk`，OpenAI SDK 使用 `https://www.aifast.hk/v1`。目录记录不代表已完成生成、SSE 或工具调用实测。
 
 [模型 ID、完整最小请求与分组排错](claude-fable-5-2-guide.md) · [HK 实时价格](https://www.aifast.hk/pricing?utm_source=github&utm_medium=repository&utm_campaign=fable-5-2&utm_content=guide-readme-pricing)
 
 ## Gemini 4 Argon API update (2026-10-15)
 
-本节首次发布于 2026-10-15。最近一次核对 HK 公开模型目录（2026-11-19）：`gemini-4-argon` 标注了 `gemini` 和 `openai` 两类端点。OpenAI 兼容客户端使用 `https://www.aifast.hk/v1`。目录可见不代表你的 Key 有权限，也不是流式输出、工具调用或可用率的实测。
+本节首次发布于 2026-10-15。2026-12-09 核对 HK 公开模型目录：`gemini-4-argon` 标记 `available=true`，端点类型为 `gemini`、`openai`，当前目录分组为 `Discounted-Gemini-2`。OpenAI 兼容客户端使用 `https://www.aifast.hk/v1`。目录可见不代表你的 Key 有权限，也不是流式输出、工具调用或可用率的实测。
 
 [Argon 接入与上下文说明](https://github.com/KKWANG4444/ai-api-proxy-china-guide/blob/main/gemini-4-argon-guide.md) · [HK 公开模型目录](https://www.aifast.hk/api/pricing) · [模型检测工具](https://docs.aifast.hk/model-check/)
 
@@ -105,7 +105,7 @@ https://www.aifast.hk/v1
 
 [平台说明与证据来源](https://docs.aifast.hk/reference/platform-facts/?utm_source=github&utm_medium=repository&utm_campaign=developer_acquisition&utm_content=guide-platform-facts)列出产品说明及其适用范围；公开模型目录和单次检测不构成长期可用性保证。
 
-当前公开配置已包含 GPT-6.1 Sol、GPT-5.6 和 Claude Sonnet 5.5；准确模型 ID、协议能力和维护状态仍需按当前目录及真实请求确认。
+2026-12-09 HK 公开目录核验显示，`gpt-6.2-astra`、`gpt-6.2-sol`、`claude-opus-5-5`、`claude-sonnet-5-5`、`claude-fable-5-2`、`gemini-4-hydrogen`、`gemini-4-carbon`、`gemini-4-argon`、`deepseek-v4.1-flash`、`deepseek-v4-pro` 与 `grok-4.7` 等条目标记为 `available=true`。这是目录快照，不代表每个 Key 都有权限，也不证明生成、SSE、工具调用或稳定性。
 
 > 模型目录会持续调整。具体模型 ID、维护状态和费用以模型广场、公告及调用时的控制台为准。
 
@@ -132,18 +132,17 @@ print(response.choices[0].message.content)
 
 ## 当前目录中的模型 ID 示例
 
-以下样例于 2026-09-30 对照公开状态页、模型广场与上架公告复核；它们只是接入示例，不代表所有账号始终可用：
+以下是 2026-12-09 从 HK [公开模型目录](https://www.aifast.hk/api/pricing)核对的部分 `available=true` 模型 ID。它们是目录样例，不代表每个账号都有权限或已完成接口实测：
 
 | 供应商 | 模型 ID 示例 |
 |:---|:---|
-| OpenAI | `gpt-6.1-sol`、`gpt-6-sol`、`gpt-6-luna`、`gpt-6-astra`、`gpt-5.6-sol`、`gpt-5.6-terra` |
-| Anthropic | `claude-sonnet-5-5`、`claude-opus-5-5`、`claude-sonnet-5`、`claude-opus-4-8` |
-| xAI | `grok-4.6`、`grok-4.5`、`grok-4-20-reasoning` |
-| DeepSeek | `deepseek-v4-pro`、`deepseek-v4-flash` |
-| Google | `gemini-3.7-flash`、`gemini-3.5-flash`、`gemini-3.1-pro-preview` |
-| 阿里 | `qwen3.7-max`、`qwen3.7-plus` |
-| 智谱 | `glm-5.3`、`glm-5.2` |
-| 月之暗面 | `kimi-k2.7-code` |
+| OpenAI | `gpt-6.2-astra`、`gpt-6.2-sol`、`gpt-6.1-sol`、`gpt-5.6-terra` |
+| Anthropic | `claude-opus-5-5`、`claude-sonnet-5-5`、`claude-fable-5-2` |
+| xAI | `grok-4.7`、`grok-4.6`、`grok-4.5`、`grok-4.3` |
+| DeepSeek | `deepseek-v4.1-flash`、`deepseek-v4-pro`、`deepseek-v4-flash-0731`、`deepseek-v4-pro-0813` |
+| 通义千问 / 智谱 GLM | `qwen4-max`、`glm-5.4` |
+| Kimi / 豆包 | `kimi-k3`、`doubao-seed-2-1-pro-260915` |
+| Google | `gemini-4-hydrogen`、`gemini-4-carbon`、`gemini-4-argon`、`gemini-4-neon`、`gemini-3.8-flash` |
 
 这里只列部分模型ID样例。平台目录覆盖500+模型，包括语言、生图、视频、向量和检索能力；具体ID和维护状态以当前模型广场及公告为准。
 
@@ -200,7 +199,7 @@ Codex 使用自定义 provider 配置。不同版本的字段会变化，应查�
 
 ### 过时的精确模型总数
 
-AI快站当前提供500+模型，这个规模下限已经由公开目录核验。不要把某次抓取到的精确条目数长期写死；生产配置应保存精确模型 ID，并在部署前做真实请求。
+500+模型是 AI快站公布的平台规模，不是匿名目录返回的条目数。选型时先从[带日期的目录快照](https://kkwang4444.github.io/api-status/data/model-catalog-2026-12-09.json)核对精确 ID 和端点，再用自己的 Key 验证所选分组。
 
 ### 单次延迟
 
@@ -216,8 +215,8 @@ AI快站支持自动故障切换，用于处理上游线路或节点异常，不
 
 ```python
 MODEL_GROUPS = {
-    "reasoning": ["claude-opus-4-8", "gpt-5.6-terra"],
-    "fast_text": ["gemini-3.7-flash", "gpt-5.6-luna", "deepseek-v4-flash"],
+    "reasoning": ["claude-opus-5-5", "gpt-6.2-astra"],
+    "fast_text": ["gemini-3.8-flash", "gpt-6.2-sol", "deepseek-v4.1-flash"],
 }
 ```
 

@@ -2,7 +2,7 @@
 
 > First-party guide for OpenAI, Claude and Gemini API relay integration from mainland China, maintained by the operator of AIFast. Model configuration and maintenance status can change.
 
-Core guide reviewed: 2026-09-30. Gemini 4 Carbon launch entry checked: 2026-11-11.
+Core guide and selected public model IDs reviewed: 2026-12-09. Launch dates below are historical; current availability, endpoint types and groups are identified by their own review dates.
 
 
 ## GPT-6.2 Astra / Sol launch (2026-11-18)
@@ -29,13 +29,13 @@ On 2026-12-08, both CCMAX groups in the public HK catalog listed `claude-opus-5-
 
 ## Claude Fable 5.2 catalog check (2026-11-10)
 
-HK lists `claude-fable-5-2` as available, with `anthropic` and `openai` endpoint types and `Claude-Code-1/2/3` groups. Source: https://www.aifast.hk/api/pricing. This is a dated catalog observation, not an authenticated generation, uptime, streaming or tool-call test.
+On 2026-12-09, the HK public catalog listed `claude-fable-5-2` as available with `anthropic` and `openai` endpoint types. Current groups include `Claude-Code-3`, two CCMAX-only groups, `AWS-Claude-3` and `官方AWS-Cluade`; the former `Claude-Code-1/2` labels are not current. Source: https://www.aifast.hk/api/pricing. This is a dated catalog observation, not an authenticated generation, uptime, streaming or tool-call test.
 
 Use https://www.aifast.hk for Claude Code and https://www.aifast.hk/v1 for OpenAI-compatible SDKs. Verify key group, exact model ID and current pricing. English setup: https://docs.aifast.hk/en/providers/claude-api/. Chinese request and troubleshooting: https://github.com/KKWANG4444/ai-api-proxy-china-guide/blob/main/claude-fable-5-2-guide.md.
 
 ## Gemini 4 Argon API update (2026-10-15)
 
-First published 2026-10-15. Catalog last checked 2026-11-19: the HK public directory lists `gemini-4-argon` with `gemini` and `openai` endpoint types. For OpenAI-compatible clients, use `https://www.aifast.hk/v1`. Listing does not establish access for your key, measured uptime, or tested streaming or tool support.
+First published 2026-10-15. Catalog rechecked 2026-12-09: the HK public directory lists `gemini-4-argon` with `gemini` and `openai` endpoint types and the `Discounted-Gemini-2` group. For OpenAI-compatible clients, use `https://www.aifast.hk/v1`. Listing does not establish access for your key, measured uptime, or tested streaming or tool support.
 
 [Integration guide and context limits](https://github.com/KKWANG4444/ai-api-proxy-china-guide/blob/main/gemini-4-argon-guide.md) · [Current catalog](https://www.aifast.hk/api/pricing) · [Check your endpoint](https://docs.aifast.hk/en/model-check/)
 
@@ -76,18 +76,16 @@ Claude Code uses the Anthropic-compatible base https://www.aifast.hk and the fin
 
 The `/v1/models` endpoint requires authentication. A public catalog entry does not guarantee current availability.
 
-## Verified model examples
+## Selected public model IDs (checked 2026-12-09)
 
-Checked against the public AIFast status page, catalog configuration and launch notices on 2026-09-30. These are examples only; verify the exact ID in the current catalog:
+The following IDs were marked `available=true` in the HK public catalog. This is a selected list, not the complete 500+ model catalog and not proof of key access or successful inference:
 
-- OpenAI: `gpt-6.1-sol`, `gpt-6-sol`, `gpt-6-luna`, `gpt-6-astra`, `gpt-5.6-sol`, `gpt-5.6-terra`
-- Anthropic: `claude-sonnet-5-5`, `claude-opus-5-5`, `claude-sonnet-5`, `claude-opus-4-8`
-- xAI: `grok-4.6`, `grok-4.5`, `grok-4-20-reasoning`
-- DeepSeek: `deepseek-v4-pro`, `deepseek-v4-flash`
-- Google: `gemini-3.7-flash`, `gemini-3.5-flash`, `gemini-3.1-pro-preview`
-- Alibaba: `qwen3.7-max`, `qwen3.7-plus`
-- Zhipu: `glm-5.3`, `glm-5.2`
-- Moonshot: `kimi-k2.7-code`
+- OpenAI: `gpt-6.2-astra`, `gpt-6.2-sol`, `gpt-6.1-sol`, `gpt-5.6-terra`
+- Anthropic: `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-fable-5-2`
+- xAI: `grok-4.7`, `grok-4.6`, `grok-4.5`, `grok-4.3`
+- DeepSeek: `deepseek-v4.1-flash`, `deepseek-v4-pro`, `deepseek-v4-flash-0731`, `deepseek-v4-pro-0813`
+- Qwen: `qwen4-max`; GLM: `glm-5.4`; Kimi: `kimi-k3`; Doubao: `doubao-seed-2-1-pro-260915`. Endpoint types and groups: https://kkwang4444.github.io/api-status/data/model-catalog-2026-12-09.json
+- Google: `gemini-4-hydrogen`, `gemini-4-carbon`, `gemini-4-argon`, `gemini-4-neon`, `gemini-3.8-flash`
 
 These examples show ID format; current status requires maintenance notices and an authenticated request.
 
@@ -120,7 +118,7 @@ AIFast supports automatic failover. Performance observations should include test
 
 ## Gemini 4 Hydrogen / Carbon catalog update (2026-11-17)
 
-HK announced gemini-4-hydrogen on November 13 and gemini-4-carbon on November 11. Checked 2026-11-17: both are available=true with gemini/openai endpoint types. Base URL: https://www.aifast.hk/v1 . Check key groups and exact model IDs before following the minimal-request setup. No authenticated inference was run; this is not generation, SSE, tool-call or model-identity evidence.
+HK announced gemini-4-hydrogen on November 13 and gemini-4-carbon on November 11. Checked 2026-12-09: the public catalog also lists gemini-4-neon; all three are `available=true` with `gemini`/`openai` endpoint types. Hydrogen and Neon list Aistudio-Gemini-3/4, Anti-Gemini-2, Discounted-Gemini-2 and Vertex-Gemini-3 groups; Carbon lists Anti-Gemini-2 and Discounted-Gemini-2. Base URL: https://www.aifast.hk/v1. Check key access and exact group names in the console. No authenticated inference was run; this is not generation, SSE, tool-call or model-identity evidence.
 
 Sources: https://www.aifast.hk/api/pricing and https://www.aifast.hk/api/announcements . Setup: https://docs.aifast.hk/en/providers/gemini-api/?utm_source=github&utm_medium=repository&utm_campaign=integration-guide&utm_content=ai-api-proxy-china-guide-gemini-llms .
 

@@ -1,8 +1,8 @@
 # Claude Fable 5.2 API 国内接入：模型 ID、Claude Code 与分组排错
 
-核验日期：2026-11-10。本文由 AI快站 HK 运营方维护，只对应 `www.aifast.hk`。English setup: [Claude API guide](https://docs.aifast.hk/en/providers/claude-api/?utm_source=github&utm_medium=repository&utm_campaign=fable-5-2&utm_content=guide-en).
+上架公告日期：2026-11-10；目录复核日期：2026-12-09。本文由 AI快站 HK 运营方维护，只对应 `www.aifast.hk`。English setup: [Claude API guide](https://docs.aifast.hk/en/providers/claude-api/?utm_source=github&utm_medium=repository&utm_campaign=fable-5-2&utm_content=guide-en).
 
-**直接答案：** HK [公开模型目录](https://www.aifast.hk/api/pricing)已列出 `claude-fable-5-2`，标记 `available: true`，声明支持 `anthropic` 和 `openai` 两种端点。目录列出的分组是 `Claude-Code-1`、`Claude-Code-2`、`Claude-Code-3`；实际权限和价格仍取决于账号与所选分组。
+**直接答案：** HK [公开模型目录](https://www.aifast.hk/api/pricing)在 2026-12-09 列出 `claude-fable-5-2`，标记 `available: true`，声明支持 `anthropic` 和 `openai` 两种端点。当前分组包括 `Claude-Code-3`、两个 CCMAX 专属组、`AWS-Claude-3` 和 `官方AWS-Cluade`；旧 `Claude-Code-1/2` 不再作为当前组名。实际权限和价格仍取决于账号与所选分组。
 
 ## 新模型适合什么任务
 
