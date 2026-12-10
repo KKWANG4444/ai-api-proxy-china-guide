@@ -79,6 +79,9 @@ for (const [passed, message] of [
   [!authenticity.includes('| head') && !authenticity.includes('What is your exact model name') && !authenticity.includes('| 覆盖率 |'), '检测方法重新引入截断流、自报鉴真或无依据覆盖率'],
   [authenticity.includes('max_retries=0') && authenticity.includes('timeout=30.0') && authenticity.includes('--max-time 30'), '检测示例缺少超时或隐式重试边界'],
   [authenticity.includes('示例不代表任何模型已经通过实测认证') && authenticity.includes('不能据此断言') && authenticity.includes('同一个 Python 文件或交互会话'), '检测方法缺少执行范围、误判或示例依赖说明'],
+  [authenticity.includes('https://docs.aifast.hk/guides/quick-start/?utm_campaign=authenticity-check') && authenticity.includes('注册、创建 Key 和首条短请求'), '检测方法缺少无 Key 读者的首次接入路径'],
+  [authenticity.includes('#worked-example') && authenticity.includes('完整答复通过率同为 80%（8/10 与 4/5）') && authenticity.includes('合格率是 4/10'), '检测方法缺少可复算的离线案例'],
+  [!/(?:[?&])utm_source=github(?:&|$)|(?:[?&])utm_medium=repository(?:&|$)/.test(authenticity), '检测文章不能把 GitHub 来源写死，需按实际引荐来源归因'],
   [!/(?:https?:\/\/)(?:[a-z0-9-]+\.)*aifast\.(?:link|club)\b/i.test(authenticity), 'HK 检测方法混入其他站点'],
 ]) {
   if (!passed) errors.push(message);
