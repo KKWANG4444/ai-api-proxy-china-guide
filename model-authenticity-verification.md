@@ -6,15 +6,15 @@
 
 **先说结论：模型检测不是身份认证。** “中转站测试”先检查鉴权、模型 ID、协议和完整响应；“GPT 降智检测”再比较同参数、多轮对照题。自报名称、响应字段、低分或分片数量都不能独立证明底层模型身份。
 
-**没有 Key 也能开始。** 先打开 [HK 免调用报告示例](https://docs.aifast.hk/model-check/?utm_source=github&utm_medium=repository&utm_campaign=model-check&utm_content=authenticity-start-sample#sample-report)。三份示例是教学记录，不是供应商跑分。根据你手里的证据选择下一步：
+**没有 Key 也能开始。** 先看 [HK 免调用报告示例](https://docs.aifast.hk/model-check/?utm_campaign=model-check&utm_content=authenticity-start-sample#sample-report)：三份示例是教学记录，不是供应商跑分。想实际接入的读者可按 [快速开始](https://docs.aifast.hk/guides/quick-start/?utm_campaign=authenticity-check&utm_content=first-key-path) 完成注册、创建 Key 和首条短请求；后续真实调用可能计费。根据你手里的证据选择下一步：
 
 | 手里有什么 | 先查什么 |
 | --- | --- |
-| 只有 401，没有回答 | [核对 Key、目标主机和认证头](https://docs.aifast.hk/troubleshooting/401-invalid-api-key/?utm_source=github&utm_medium=repository&utm_campaign=model-check&utm_content=authenticity-start-401)。没有回答，就没有可评价的回答质量。 |
-| HTTP 200，文字输出一半就断了 | [核对 SSE 结束与客户端超时](https://docs.aifast.hk/troubleshooting/502-stream-disconnected/?utm_source=github&utm_medium=repository&utm_campaign=model-check&utm_content=authenticity-start-stream)。收到第一段文字不等于任务完成。 |
-| 回答完整，但同一任务开始反复答错 | [按固定任务和参数重测](https://docs.aifast.hk/guides/model-api-downgrade-detection/?utm_source=github&utm_medium=repository&utm_campaign=model-check&utm_content=authenticity-start-quality)。记录通过次数和总次数，把断流单列，不用一次错答判定模型被换。 |
+| 只有 401，没有回答 | [核对 Key、目标主机和认证头](https://docs.aifast.hk/troubleshooting/401-invalid-api-key/?utm_campaign=model-check&utm_content=authenticity-start-401)。没有回答，就没有可评价的回答质量。 |
+| HTTP 200，文字输出一半就断了 | [核对 SSE 结束与客户端超时](https://docs.aifast.hk/troubleshooting/502-stream-disconnected/?utm_campaign=model-check&utm_content=authenticity-start-stream)。收到第一段文字不等于任务完成。 |
+| 回答完整，但同一任务开始反复答错 | [按固定任务和参数重测](https://docs.aifast.hk/guides/model-api-downgrade-detection/?utm_campaign=model-check&utm_content=authenticity-start-quality)。记录通过次数和总次数，把断流单列，不用一次错答判定模型被换。 |
 
-正在核验 HK Claude API 的回答质量时，先记下 CCMAX 或其他分组与精确模型 ID，再用同一套任务复测。可按 [Claude API 不降智验收](https://docs.aifast.hk/providers/claude-api/?utm_source=github&utm_medium=repository&utm_campaign=model-check&utm_content=authenticity-claude-quality#claude-no-degradation) 记录完整回答和失败次数。
+正在核验 HK Claude API 的回答质量时，先记下 CCMAX 或其他分组与精确模型 ID，再用同一套任务复测。可按 [Claude API 不降智验收](https://docs.aifast.hk/providers/claude-api/?utm_campaign=model-check&utm_content=authenticity-claude-quality#claude-no-degradation) 记录完整回答和失败次数。
 
 第 1、3、4 节的接口示例需要临时限额 Key；第 5 节可以离线运行。接口示例仅用 HK 的 `https://www.aifast.hk/v1`；把当前账号可用的精确 ID 设置为 `AIFAST_MODEL`。生成与检测请求可能计费，示例不代表任何模型已经通过实测认证。记录留在本地，分享前删除 Key、认证头、个人提示词和账户信息。
 
@@ -31,7 +31,7 @@ curl --fail-with-body --silent --show-error \
   -H "Authorization: Bearer ${AIFAST_API_KEY:?先设置 HK 限额 Key}"
 ```
 
-逐字核对 ID 和分组。模型自报“我是谁”受训练与提示词影响，响应里的 `model` 也可能被网关改写；两者一致或不一致，都不是鉴真的充分证据。列表返回 401 时先修认证。遇到 `model not found`，按 [HK 404 排错步骤](https://docs.aifast.hk/troubleshooting/model-not-found/?utm_source=github&utm_medium=repository&utm_campaign=api-doctor&utm_content=model-authenticity-404)区分路径错误、模型 ID 不匹配和 Key 分组无权限，再做质量对照。
+逐字核对 ID 和分组。模型自报“我是谁”受训练与提示词影响，响应里的 `model` 也可能被网关改写；两者一致或不一致，都不是鉴真的充分证据。列表返回 401 时先修认证。遇到 `model not found`，按 [HK 404 排错步骤](https://docs.aifast.hk/troubleshooting/model-not-found/?utm_campaign=api-doctor&utm_content=model-authenticity-404)区分路径错误、模型 ID 不匹配和 Key 分组无权限，再做质量对照。
 
 ---
 
@@ -173,7 +173,7 @@ for answer, completed in [("372", True), ("373", True),
 
 更可靠的办法是在官方端点与待测端点上使用同一模型、同一参数和同一组动态题，重复采样并比较：
 
-先生成一次题组，保存题号与题面，再分别发给两个端点。每个端点单独记录**完成率 = 完整返回数 / 尝试数**、**完整答复通过率 = 符合格式且答对数 / 完整返回数**，同时列出算错、格式不符和未完成次数。按上面的四条教学记录，完成率为 3/4，完整答复通过率为 1/3；若没有完整答复，后者记为“不适用”，不是 0%。不要把一次算错或断流当成模型被替换的证据。
+先生成一次题组，保存题号与题面，再分别发给两个端点。每个端点单独记录**完成率 = 完整返回数 / 尝试数**、**完整答复通过率 = 符合格式且答对数 / 完整返回数**，同时列出算错、格式不符和未完成次数。按上面的四条教学记录，完成率为 3/4，完整答复通过率为 1/3；若没有完整答复，后者记为“不适用”，不是 0%。不要把一次算错或断流当成模型被替换的证据。想看一份可复算的完整案例，可读[两轮各 10 次请求的 CSV 教学记录](https://docs.aifast.hk/guides/model-api-downgrade-detection/?utm_campaign=model-check&utm_content=authenticity-worked-example#worked-example)：完整答复通过率同为 80%（8/10 与 4/5），但第二轮有 5 次未完整返回，按全部请求计算的合格率是 4/10。它是人工教学数据，无需 Key，也不调用模型，不代表本站或任何提供商的实测。
 
 - 协议字段与 usage 结构；
 - tools、流式和结构化输出行为；
@@ -189,7 +189,7 @@ for answer, completed in [("372", True), ("373", True),
 
 不想写代码，可以直接用现成的检测。
 
-[大模型 API 中转站在线检测 →](https://docs.aifast.hk/model-check/?utm_source=github&utm_medium=repository&utm_campaign=model-check&utm_content=authenticity-online)
+[大模型 API 中转站在线检测 →](https://docs.aifast.hk/model-check/?utm_campaign=model-check&utm_content=authenticity-online)
 
 填入 base_url、临时限额的 API key 和模型 ID，检测会覆盖：
 
@@ -223,7 +223,7 @@ for answer, completed in [("372", True), ("373", True),
 - [AI快站模型目录与维护公告](https://kkwang4444.github.io/api-status/)
 - [OpenAI-compatible 接口验证矩阵](README.md#配置完成后的验收矩阵)
 - [AI 快站生产排错指南](https://github.com/KKWANG4444/llm-api-proxy-china)
-- [HK 模型降智检测对照方法](https://docs.aifast.hk/guides/model-api-downgrade-detection/?utm_source=github&utm_medium=repository&utm_campaign=model-check&utm_content=authenticity-comparison)
-- [HK 检测报告判读与误判边界](https://docs.aifast.hk/guides/model-check-report-guide/?utm_source=github&utm_medium=repository&utm_campaign=model-check&utm_content=authenticity-report)
+- [HK 模型降智检测对照方法](https://docs.aifast.hk/guides/model-api-downgrade-detection/?utm_campaign=model-check&utm_content=authenticity-comparison)
+- [HK 检测报告判读与误判边界](https://docs.aifast.hk/guides/model-check-report-guide/?utm_campaign=model-check&utm_content=authenticity-report)
 - [OpenAI Chat Completions 参数与结束原因](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create)
 - [OpenAI 流式响应说明](https://developers.openai.com/api/docs/guides/streaming-responses)
