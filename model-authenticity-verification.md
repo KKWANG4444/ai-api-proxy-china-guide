@@ -140,6 +140,10 @@ print(response.choices[0].message.tool_calls)
 
 ## 5. 随机动态题
 
+先用[一对有标准答案的测试提示词](https://docs.aifast.hk/guides/model-api-downgrade-detection/?utm_campaign=model-check&utm_content=authenticity-paired#paired-prompt)校准判分。固定参数，分别开新对话。题 A 只算 A17，结果是 36；题 B 只改 B08 的付款状态，应多算 `2 × 7`，得到 50。两题都完整返回 36，记一次合格、一次答错；题 A 答对而 B 断流，记一次合格、一次未完成。两种情况全程都只有一次合格，但只有前者能确认第二题答错。
+
+已有两轮结果可直接[在浏览器本地复算两种通过率](https://docs.aifast.hk/model-check/?utm_campaign=model-check&utm_content=authenticity-rates#pass-rates)，只填次数，无需 Key。下面的随机题用来扩大样本，不能凭两道题认证模型身份。
+
 **换题可以，但不要在换端点时换题。** 先用下面的固定题验证判分方式。不需要 Key、SDK 或联网。实际测试时只把程序输出的题目发给两个端点，不发送参考答案。题目要求只返回整数，因此带解释的完整答复记为格式不符，不误报成算错。
 
 ```python
