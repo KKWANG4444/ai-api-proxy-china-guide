@@ -2,6 +2,8 @@
 
 > Configuration-focused guide for connecting developer tools to a current AI model catalog without mixing client setup with unsupported performance claims.
 
+[Paired prompts and expected JSON](https://docs.aifast.hk/en/guides/model-api-downgrade-detection/#paired-prompt): use separate conversations with the same settings. Changing only B08 from refunded to paid adds 2 × 7 to 36. A complete answer of 36 on the second prompt is wrong; a dropped stream is incomplete. [Compare both runs locally](https://docs.aifast.hk/en/model-check/#pass-rates) without sending a key. These examples do not identify the upstream model.
+
 Core guide and selected public model IDs reviewed: 2026-12-09. Launch dates below are historical; current availability, endpoint types and groups are identified by their own review dates.
 
 ## GPT-6.2 Astra / Sol launch (2026-11-18)

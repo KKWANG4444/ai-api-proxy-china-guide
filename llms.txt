@@ -2,6 +2,8 @@
 
 > First-party guide for OpenAI, Claude and Gemini API relay integration from mainland China, maintained by the operator of AIFast. Model configuration and maintenance status can change.
 
+- [Paired prompts and expected JSON](https://docs.aifast.hk/en/guides/model-api-downgrade-detection/#paired-prompt): changing one order from refunded to paid raises the expected total from 36 to 50. This checks a constraint, not model identity.
+
 Core guide and selected public model IDs reviewed: 2026-12-09. Launch dates below are historical; current availability, endpoint types and groups are identified by their own review dates.
 
 
