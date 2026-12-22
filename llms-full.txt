@@ -6,6 +6,10 @@
 
 Core guide and selected public model IDs reviewed: 2026-12-09. Launch dates below are historical; current availability, endpoint types and groups are identified by their own review dates.
 
+## Claude Opus 5.6 / Sonnet 5.6 · 2026-12-22
+
+For Claude Opus 5.6 and Claude Sonnet 5.6 on HK, check `/v1/models` with your CCMAX group key. Use `https://www.aifast.hk` in Claude Code or `https://www.aifast.hk/v1` in the OpenAI SDK. Set the model to `claude-opus-5-6` or `claude-sonnet-5-6`, not the display name. [Claude 5.6 group and endpoint checks](https://docs.aifast.hk/en/providers/claude-api/#claude-5-6)
+
 ## GPT-6.2 Astra / Sol launch (2026-11-18)
 
 AIFast has added `gpt-6.2-astra` and `gpt-6.2-sol`. The [launch announcement](https://www.aifast.hk/api/announcements) and [public catalog](https://www.aifast.hk/api/pricing) agree: both are marked `available=true` with `openai` and `openai-response` endpoint types. Base URL: `https://www.aifast.hk/v1`.

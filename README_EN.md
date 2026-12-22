@@ -23,6 +23,8 @@ Before sending a live request, use the [Base URL checker](https://docs.aifast.hk
 
 ## Claude API setup and CCMAX access
 
+For Claude Opus 5.6 and Claude Sonnet 5.6 on HK, check `/v1/models` with your CCMAX group key. Use `https://www.aifast.hk` in Claude Code or `https://www.aifast.hk/v1` in the OpenAI SDK. Set the model to `claude-opus-5-6` or `claude-sonnet-5-6`, not the display name. [Claude 5.6 group and endpoint checks](https://docs.aifast.hk/en/providers/claude-api/?utm_source=github&utm_medium=repository&utm_campaign=integration-guide&utm_content=claude56-setup-en#claude-5-6)
+
 On 2026-12-08, both CCMAX groups in the public HK catalog listed `claude-opus-5-5`, `claude-sonnet-5-5`, and `claude-fable-5-2`. Select an available group in the HK console and create its key. Use `https://www.aifast.hk` for Claude Code or `https://www.aifast.hk/v1` for the OpenAI SDK.
 
 [Max account and group setup](https://docs.aifast.hk/en/providers/claude-api/?utm_source=github&utm_medium=repository&utm_campaign=integration-guide&utm_content=guide-claude-en#claude-max-account)
