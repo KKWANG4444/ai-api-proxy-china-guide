@@ -7,9 +7,13 @@
 Core guide and selected public model IDs reviewed: 2026-12-09. Launch dates below are historical; current availability, endpoint types and groups are identified by their own review dates.
 
 
-## Claude Opus 5.6 / Sonnet 5.6 · 2026-12-22
+## Latest HK flagship catalog recheck · 2026-12-27
 
-Checked against the HK public catalog on 2026-12-22: `claude-opus-5-6` was listed in both CCMAX groups plus `Claude-Code-3`, and `claude-sonnet-5-6` was listed in both CCMAX groups, both declaring `anthropic` and `openai` endpoints (groups update dynamically; check `/v1/models` with your HK key). Use `https://www.aifast.hk` in Claude Code or `https://www.aifast.hk/v1` in the OpenAI SDK. Set the model to `claude-opus-5-6` or `claude-sonnet-5-6`, not the display name. [Claude 5.6 group and endpoint checks](https://docs.aifast.hk/en/providers/claude-api/#claude-5-6)
+Rechecked against https://www.aifast.hk/api/pricing on 2026-12-27: `gpt-6.3-astra` (`openai` and `openai-response` across Azure, Codex, and OpenAI Direct groups), `claude-opus-5-6` and `claude-sonnet-5-6` (both in two CCMAX groups, `anthropic` and `openai`), `gemini-4-neon` / `gemini-4-hydrogen` / `gemini-4-carbon` (`gemini` and `openai`; historical `gemini-4-argon` is no longer in the live list), and Chinese flagships `deepseek-v4.1-flash`, `glm-5.4`, `kimi-k2.7-code`, `hy4.1-flash`, and `qwen3.5-plus` are listed as available. Verify against live `/api/pricing` and your key's `/v1/models`; catalog snapshots do not prove paid inference.
+
+## Claude Opus 5.6 / Sonnet 5.6 · 2026-12-27
+
+Rechecked against the HK public catalog on 2026-12-27: both `claude-opus-5-6` and `claude-sonnet-5-6` are listed in both CCMAX groups, declaring `anthropic` and `openai` endpoints (groups update dynamically; check `/v1/models` with your HK key). Use `https://www.aifast.hk` in Claude Code or `https://www.aifast.hk/v1` in the OpenAI SDK. Set the model to `claude-opus-5-6` or `claude-sonnet-5-6`, not the display name. [Claude 5.6 group and endpoint checks](https://docs.aifast.hk/en/providers/claude-api/#claude-5-6)
 
 ## GPT-6.2 Astra / Sol launch (2026-11-18)
 

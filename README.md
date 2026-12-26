@@ -19,9 +19,15 @@ AI快站提供 500+ 语言、生图、视频、向量和检索模型，国外模
 
 <p align="center"><img src="assets/social-preview.png" width="100%" alt="国内大模型 API 接入指南：OpenAI SDK、Cursor、Claude Code、Codex 与 Dify"></p>
 
+## 2026-12-27 HK 最新旗舰模型目录复核（GPT-6.3 Astra / Claude 5.6 / Gemini 4 Neon / 国产旗舰）
+
+2026-12-27 复核 AI快站 HK [公开目录](https://www.aifast.hk/api/pricing)：最新旗舰 **`gpt-6.3-astra`**（`openai`/`openai-response`，覆盖 Azure、Codex、OpenAI 官方直连等 9 个分组）、**`claude-opus-5-6`** 与 **`claude-sonnet-5-6`**（均在 2 个 CCMAX 分组，`anthropic`/`openai`）、**`gemini-4-neon`** / `gemini-4-hydrogen` / `gemini-4-carbon`（`gemini`/`openai`，含 `Anti-Gemini-2`；历史快照中的 `gemini-4-argon` 当前不在实时列表内），以及国产最新 **`deepseek-v4.1-flash`**、**`glm-5.4`**、**`kimi-k2.7-code`**、**`hy4.1-flash`**、**`qwen3.5-plus`** 均在实时目录中。
+
+[GPT-6.3 Astra 接入教程](https://docs.aifast.hk/providers/openai-api/?utm_source=github&utm_medium=repository&utm_campaign=integration-guide&utm_content=guide-gpt63-zh) · [Claude 5.6 接入与满血验证](https://docs.aifast.hk/providers/claude-api/?utm_source=github&utm_medium=repository&utm_campaign=integration-guide&utm_content=guide-claude56-zh#claude-5-6) · [Gemini 4 Neon 接入教程](https://docs.aifast.hk/providers/gemini-api/?utm_source=github&utm_medium=repository&utm_campaign=integration-guide&utm_content=guide-gemini-neon-zh) · [注册并创建限额测试 Key](https://www.aifast.hk/register?channel=c_zfxp7cp4&utm_source=github&utm_medium=repository&utm_campaign=developer_acquisition&utm_content=guide-flagship-register-zh)
+
 ## Claude API 国内接入：满血、不降智与 Max 账号调用
 
-2026-12-22 核对 HK 公开目录：`claude-opus-5-6` 列在两个 CCMAX 分组与 `Claude-Code-3` 分组，`claude-sonnet-5-6` 列在两个 CCMAX 分组，均声明 `anthropic` 与 `openai` 端点（分组随平台动态调整，调用前请用同一把 Key 查 `/v1/models`）。Claude Code 填 `https://www.aifast.hk`（不要拼 `/v1`），OpenAI SDK 填 `https://www.aifast.hk/v1`。只切换精确模型 ID `claude-opus-5-6` 或 `claude-sonnet-5-6`，不要把界面名称当作调用 ID。 [Claude 5.6 分组与接口核对](https://docs.aifast.hk/providers/claude-api/?utm_source=github&utm_medium=repository&utm_campaign=integration-guide&utm_content=claude56-setup-zh#claude-5-6) · [Claude API 不降智验收](https://docs.aifast.hk/providers/claude-api/?utm_source=github&utm_medium=repository&utm_campaign=integration-guide&utm_content=claude56-quality-zh#claude-no-degradation)
+2026-12-27 复核 HK 公开目录：`claude-opus-5-6` 与 `claude-sonnet-5-6` 均列在两个 CCMAX 分组，均声明 `anthropic` 与 `openai` 端点（分组随平台动态调整，调用前请用同一把 Key 查 `/v1/models`）。Claude Code 填 `https://www.aifast.hk`（不要拼 `/v1`），OpenAI SDK 填 `https://www.aifast.hk/v1`。只切换精确模型 ID `claude-opus-5-6` 或 `claude-sonnet-5-6`，不要把界面名称当作调用 ID。 [Claude 5.6 分组与接口核对](https://docs.aifast.hk/providers/claude-api/?utm_source=github&utm_medium=repository&utm_campaign=integration-guide&utm_content=claude56-setup-zh#claude-5-6) · [Claude API 不降智验收](https://docs.aifast.hk/providers/claude-api/?utm_source=github&utm_medium=repository&utm_campaign=integration-guide&utm_content=claude56-quality-zh#claude-no-degradation)
 
 HK 公开目录在 2026-12-08 列有两个 CCMAX 分组，均包含 `claude-opus-5-5`、`claude-sonnet-5-5` 和 `claude-fable-5-2`。在 HK 控制台选可用分组并创建 Key，再按客户端选择地址：Claude Code 使用 `https://www.aifast.hk`，OpenAI SDK 使用 `https://www.aifast.hk/v1`。
 
