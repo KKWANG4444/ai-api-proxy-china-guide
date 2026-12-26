@@ -71,7 +71,7 @@ for (const [passed, message] of [
   [readme.includes('https://docs.aifast.hk/tools/cursor2api/?utm_source=github') && readme.includes('https://docs.aifast.hk/troubleshooting/model-not-found/?utm_source=github'), 'README 缺少 Cursor2API 或 model not found 高意图深链'],
   [readme.includes('github.com/KKWANG4444/openai-compatible-api-check') && readmeEn.includes('github.com/KKWANG4444/openai-compatible-api-check/blob/main/README_EN.md'), 'README 缺少可审计检测规则入口'],
   [llms.includes('https://docs.aifast.hk/tools/codex/') && llmsFull.includes('https://docs.aifast.hk/troubleshooting/codex-gateway-checklist/'), '机器可读入口缺少 Codex 配置或排错页'],
-  [llms.includes('aifast.hk') && llmsFull.includes('aifast.hk'), '机器可读入口缺少品牌域名'],
+  [llms.includes('www.aifast.hk') && llmsFull.includes('www.aifast.hk'), '机器可读入口缺少品牌域名'],
   [llms.includes('https://docs.aifast.hk/start/') && llmsFull.includes('https://docs.aifast.hk/start/'), '机器可读入口缺少任务型开始页'],
   [llms.startsWith('# Domestic AI API relay integration guide') && llmsFull.startsWith('# Domestic AI API relay setup'), '机器可读内容未承接接入仓库定位'],
   [!llms.includes('/tree/main/tools'), '机器可读内容仍包含不存在的 tools 入口'],
